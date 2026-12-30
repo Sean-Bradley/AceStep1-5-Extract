@@ -4,7 +4,7 @@ import { api } from "/scripts/api.js";
 const NODE_NAME = "AceStepPreviewAudio";
 const NORMALIZATION_PEAK = 10 ** (-1 / 20);
 const previewPlayers = new Set();
-const link = (from, to) => from["connect"](to);
+const link = (from, to) => from["connect"](to); // for synchronising audio players
 let audioContext = null;
 let sharedPositionSeconds = 0;
 let transportStartTime = 0;

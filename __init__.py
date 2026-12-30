@@ -49,8 +49,8 @@ TRACKS = [
 ]
 
 NORMALIZATION_PEAK = 10 ** (-1 / 20)
-VAE_ENCODE_TILE_SIZE_SAMPLES = 256 * 2048
-VAE_ENCODE_TILE_OVERLAP_SAMPLES = 64 * 2048
+VAE_ENCODE_TILE_SIZE_SAMPLES = 2048 * 2048
+VAE_ENCODE_TILE_OVERLAP_SAMPLES = 128 * 2048
 SUPPORTED_AUDIO_EXTENSIONS = {".mp3", ".mp4", ".wav", ".ogg", ".opus", ".flac"}
 
 
@@ -259,12 +259,12 @@ def diagnose_ace_clip(clip):
 
 
 def diagnose_ace_model(model, model_wrapper, diffusion_model):
-    print("\n" + "=" * 60)
-    print("[ACE MODEL DIAGNOSTIC]")
+    #print("\n" + "=" * 60)
+    #print("[ACE MODEL DIAGNOSTIC]")
 
-    print("Model patcher:", type(model).__name__)
-    print("Model wrapper:", type(model_wrapper).__name__)
-    print("Diffusion model:", type(diffusion_model).__name__)
+    #print("Model patcher:", type(model).__name__)
+    #print("Model wrapper:", type(model_wrapper).__name__)
+    #print("Diffusion model:", type(diffusion_model).__name__)
 
     # Search ComfyUI's cached loader information for the
     # original checkpoint filename.
@@ -293,8 +293,8 @@ def diagnose_ace_model(model, model_wrapper, diffusion_model):
 
     candidates = list(dict.fromkeys(candidates))
 
-    for path in candidates:
-        print("[ACE MODEL FILE]", path)
+    #for path in candidates:
+    #    print("[ACE MODEL FILE]", path)
 
     detected = "UNKNOWN"
 
@@ -316,21 +316,21 @@ def diagnose_ace_model(model, model_wrapper, diffusion_model):
             detected = "SFT"
             break
 
-    print("[ACE MODEL VARIANT]", detected)
+    #print("[ACE MODEL VARIANT]", detected)
 
-    if detected == "BASE":
-        print("[ACE MODEL CHECK] CONFIRMED: ACE-Step BASE model")
-    elif detected == "TURBO":
-        print("[ACE MODEL CHECK] WARNING: TURBO model detected!")
-    elif detected == "SFT":
-        print("[ACE MODEL CHECK] WARNING: SFT model detected!")
-    else:
-        print(
-            "[ACE MODEL CHECK] UNKNOWN: "
-            "ComfyUI did not expose a recognisable checkpoint filename."
-        )
+    # if detected == "BASE":
+    #     print("[ACE MODEL CHECK] CONFIRMED: ACE-Step BASE model")
+    # elif detected == "TURBO":
+    #     print("[ACE MODEL CHECK] WARNING: TURBO model detected!")
+    # elif detected == "SFT":
+    #     print("[ACE MODEL CHECK] WARNING: SFT model detected!")
+    # else:
+    #     print(
+    #         "[ACE MODEL CHECK] UNKNOWN: "
+    #         "ComfyUI did not expose a recognisable checkpoint filename."
+    #     )
 
-    print("=" * 60 + "\n")
+    #print("=" * 60 + "\n")
 
     return detected
 
@@ -397,7 +397,7 @@ class AceStepExtract:
     ):
 
         print("[ACE-Step Extract] Starting extraction")
-        diagnose_ace_clip(clip)
+        #diagnose_ace_clip(clip)
 
         # -----------------------------------------------------
         # Validate input audio
@@ -458,6 +458,7 @@ class AceStepExtract:
                 f"(received latent_dim={vae_latent_dim!r})."
             )
 
+        #source_latent = vae.encode(waveform.movedim(1, -1))
         source_latent = vae.encode_tiled(
             waveform.movedim(1, -1),
             tile_x=VAE_ENCODE_TILE_SIZE_SAMPLES,
@@ -565,10 +566,9 @@ class AceStepExtract:
             diffusion_model,
         )
 
-        if model_variant == "TURBO":
+        if model_variant != "BASE":
             raise RuntimeError(
-                "ACE-Step Extract requires the BASE model, "
-                "but a TURBO checkpoint was detected."
+                "ACE-Step Extract requires the BASE model"
             )
 
         # -----------------------------------------------------

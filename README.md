@@ -1,6 +1,10 @@
 # SBCODE ACE-Step
 
-Note that there is quite a particular way of using these nodes, so do watch my tutorial video.
+Note that there is quite a particular way of using these nodes, so do watch my tutorial videos.
+
+Creating Music Stems using ACE-Step 1.5 Extract - [https://youtu.be/Da1Ezcz7v18](https://youtu.be/Da1Ezcz7v18)
+
+[![](./docs/{194F7477-2578-4DFE-B554-9C853651A7CF}.png)](https://youtu.be/Da1Ezcz7v18)
 
 ## **ACE-Step 1.5 Extract**
 
@@ -55,3 +59,40 @@ Download these models and place into the correct folders.
 ## Example Usage
 
 ![](./docs/{6053C75D-ECAF-45FD-8829-4FECB1BD2541}.png)
+
+## SBCODE ACE-Step Custom Node Install
+
+Install the SBCODE ACE-Step custom node using the classic manager,
+
+![](./docs/{E7A95C6E-43A5-4322-9FE0-8C1FF161ABF5}.png)
+
+Or using the newer Nodes Manager,
+
+![](./docs/{833DE6C3-A69E-4FA4-9CF7-1EF16553356F}.png)
+
+Or install using your command/terminal prompt.
+
+1. Navigate to your `ComfyUI/custom_nodes` folder.
+2. Run,
+   ```bash
+   git clone https://github.com/Sean-Bradley/SBCODE-ACE-Step.git
+   ```
+3. Restart ComfyUI
+
+## Tips
+
+Start with `Steps:2`, `CFG:2.0`
+
+Try `Steps: 6, 8, 12, 15, 20`
+
+Try `CFG: 2.0, 3,0, 4.0, 5.0, 6.0`
+
+Try `Seed 1, 2, 3` if pronunciation seems strange in parts.
+
+Technique is Trial & Error.
+
+Sometimes, it's just not possible to get the instrument or voice accurately.
+
+Do the best you can and then save the `.flac` and edit in your favourite audio editing/mixing software.
+
+And, I should have mentioned, you need a good GPU. I developed this using an RTX 5070.
